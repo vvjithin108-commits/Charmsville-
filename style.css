@@ -56,11 +56,13 @@ body{background:var(--paper);color:var(--ink)}
 .location-actions{display:flex;justify-content:flex-end;padding-top:18px}
 @media(max-width:600px){.location-section{padding-bottom:76px}.location-heading{margin-bottom:20px}.location-heading h2{font-size:48px}.location-panel{padding:15px}.location-business{align-items:flex-start;flex-direction:column;gap:8px;padding-bottom:15px}.location-business address{text-align:left}.map-frame{aspect-ratio:4/3;min-height:290px}.google-map{min-height:290px}.location-actions{justify-content:flex-start}}
 .brand-wordmark{display:none!important}
-.brand-lockup{min-width:0;gap:0;flex:0 0 auto}
-.brand-lockup>img{width:140px;height:140px;max-height:none;object-fit:contain}
+.brand-lockup{min-width:0;gap:0;flex:0 1 auto}
+.brand-lockup>img{display:block;width:auto;height:auto;max-width:250px;max-height:none;object-fit:contain;flex:0 1 auto}
 .primary-nav{margin-left:auto}
-.site-header{height:158px;padding-left:4vw;padding-right:4vw}
-.hero{min-height:min(740px,calc(100svh - 158px))}
-.footer-lockup>img{width:140px;height:140px}
-@media(max-width:850px){.site-header{height:130px}.brand-lockup>img{width:112px;height:112px}.primary-nav{top:130px}.hero{min-height:calc(100svh - 130px)}.footer-lockup>img{width:112px;height:112px}}
-@media(max-width:600px){.site-header{height:112px;padding-left:4vw;padding-right:4vw}.brand-lockup>img{width:96px;height:96px}.primary-nav{top:112px}.hero{min-height:calc(100svh - 112px)}.footer-lockup>img{width:96px;height:96px}}
+.site-header{height:112px;padding:0 4vw;background:#fff}
+.hero{min-height:min(740px,calc(100svh - 112px))}
+.footer-lockup{background:#fff;padding:5px;align-self:start}
+.footer-lockup>img{width:auto;height:auto;max-width:225px}
+@media(max-width:850px){.site-header{height:92px}.brand-lockup>img{max-width:218px}.primary-nav{top:92px}.hero{min-height:calc(100svh - 92px)}.footer-lockup>img{max-width:205px}}
+@media(max-width:600px){.site-header{height:82px;padding-left:4vw;padding-right:4vw}.brand-lockup>img{max-width:190px}.primary-nav{top:82px}.hero{min-height:calc(100svh - 82px)}.footer-lockup>img{max-width:190px}}
+@media(min-width:851px) and (max-width:1000px){.site-header{padding-left:3vw;padding-right:3vw}.primary-nav{gap:clamp(14px,1.7vw,18px);font-size:10px}.brand-lockup>img{max-width:220px}}
