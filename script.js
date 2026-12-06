@@ -58,20 +58,24 @@ function initCookieConsent() {
     current = value;
     window.charmsvilleConsent = {
       getPreferences: () => current,
-      allows: (category) => category === 'necessary' || Boolean(current && current[category] === true)
+      allows: (category) => category === 'necessary' || Boolean(current && current[category === 'marketing' ? 'advertising' : category] === true)
     };
     window.dispatchEvent(new CustomEvent('charmsville:consentchange', { detail: value }));
+  }
+
+  function updateSwitchLabels() {
+    dialog.querySelectorAll('.cookie-category input:not(:disabled)').forEach((input) => {
+      const label = input.closest('.cookie-switch');
+      const text = label && label.querySelector('.switch-state');
+      if (text) text.textContent = input.checked ? 'On' : 'Off';
+    });
   }
 
   function render() {
     banner.hidden = Boolean(current);
     analyticsInput.checked = Boolean(current && current.analytics);
     advertisingInput.checked = Boolean(current && current.advertising);
-    dialog.querySelectorAll('.cookie-category input:not(:disabled)').forEach((input) => {
-      const label = input.closest('.cookie-switch');
-      const text = label && label.querySelector('.switch-state');
-      if (text) text.textContent = input.checked ? 'On' : 'Off';
-    });
+    updateSwitchLabels();
   }
 
   function save(analytics, advertising) {
@@ -105,7 +109,7 @@ function initCookieConsent() {
   dialog.querySelector('[data-cookie-close]').addEventListener('click', () => dialog.close());
   dialog.querySelector('[data-cookie-save]').addEventListener('click', () => save(analyticsInput.checked, advertisingInput.checked));
   dialog.querySelector('[data-cookie-dialog-reject]').addEventListener('click', () => save(false, false));
-  [analyticsInput, advertisingInput].forEach((input) => input.addEventListener('change', render));
+  [analyticsInput, advertisingInput].forEach((input) => input.addEventListener('change', updateSwitchLabels));
   dialog.addEventListener('close', () => { if (opener && document.contains(opener)) opener.focus(); });
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   document.addEventListener('click', (event) => {
